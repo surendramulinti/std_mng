@@ -1,0 +1,1142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KVSR College Management</title>
+<meta name="description" content="KVSR College student and examination marks management demo.">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #14213d;
+    color: white;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 6px 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #cbd5e1;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.admin {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0f172a0a;
+}
+
+.stat-card {
+    border-left: 4px solid #2563eb;
+}
+
+.stat-card.green {
+    border-color: #16a34a;
+}
+
+.stat-card.purple {
+    border-color: #9333ea;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+}
+
+.panel {
+    margin-bottom: 22px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 16px;
+    background: #2563eb;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.help {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.required {
+    color: #dc2626;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.action-btn {
+    padding: 7px 11px;
+    border: 0;
+    border-radius: 5px;
+    background: #fee2e2;
+    color: #991b1b;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 20px;
+}
+
+@media(max-width:1000px) {
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:700px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    .form-grid, .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">
+        KVSR College Management
+        <br>
+        <span>Students & Marks</span>
+    </div>
+
+    <nav>
+        <button class="nav-btn active" data-page="dashboard">
+            🏠 Dashboard
+        </button>
+
+        <button class="nav-btn" data-page="students">
+            👨‍🎓 Students
+        </button>
+
+        <button class="nav-btn" data-page="marks">
+            📝 Marks
+        </button>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+    <div>
+        <h1 id="page-title">College Dashboard</h1>
+        <p class="subtitle">
+            Student details and examination marks
+        </p>
+    </div>
+
+    <div class="admin">Administrator</div>
+
+</header>
+
+<div id="message"></div>
+
+<!-- DASHBOARD -->
+
+<section class="section active" id="dashboard">
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Students</p>
+            <h2 id="total-students">0</h2>
+        </div>
+
+        <div class="stat-card green">
+            <p>Total Marks Records</p>
+            <h2 id="total-marks">0</h2>
+        </div>
+
+        <div class="stat-card purple">
+            <p>Departments</p>
+            <h2>7</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+            <h3>Student Overview</h3>
+
+            <button class="btn" onclick="showPage('students')">
+                Add Student
+            </button>
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dashboard-students"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+            <h3>Recent Examination Marks</h3>
+
+            <button class="btn" onclick="showPage('marks')">
+                Add Marks
+            </button>
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No.</th>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Semester</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dashboard-marks"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STUDENT REGISTRATION -->
+
+<section class="section" id="students">
+
+    <h2 class="section-title">Student Registration</h2>
+
+    <div class="panel">
+
+        <h3>Add Student Details</h3>
+        <br>
+
+        <form id="student-form">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Roll Number *</label>
+                    <input id="roll" required maxlength="30">
+                </div>
+
+                <div class="field">
+                    <label>Full Name *</label>
+                    <input id="name" required maxlength="100">
+                </div>
+
+                <div class="field">
+                    <label>Department *</label>
+
+                    <select id="department" required>
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>MECH</option>
+                        <option>CIVIL</option>
+                        <option>IT</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Year *</label>
+
+                    <select id="year" required>
+                        <option value="">Select Year</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Email *</label>
+                    <input id="email" type="email" required>
+                </div>
+
+                <div class="field">
+                    <label>Phone *</label>
+                    <input id="phone" type="tel"
+                           maxlength="10"
+                           pattern="[0-9]{10}"
+                           required>
+                </div>
+
+            </div>
+
+            <p class="help">
+                Roll number and email must be unique.
+                Phone must contain exactly 10 digits.
+            </p>
+
+            <br>
+
+            <button class="btn" type="submit">
+                Save Student
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+            <h3>Student List</h3>
+
+            <input
+                id="student-search"
+                type="search"
+                placeholder="Search students"
+                style="max-width:300px">
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="student-table"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MARKS MANAGEMENT -->
+
+<section class="section" id="marks">
+
+    <h2 class="section-title">
+        Student Marks Management
+    </h2>
+
+    <div class="panel">
+
+        <h3>Enter Student Marks</h3>
+        <br>
+
+        <form id="marks-form">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Student *</label>
+
+                    <select id="mark-student" required>
+                        <option value="">Select Student</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Subject Code *</label>
+                    <input id="subject-code" required>
+                </div>
+
+                <div class="field">
+                    <label>Subject Name *</label>
+                    <input id="subject-name" required>
+                </div>
+
+                <div class="field">
+                    <label>Semester *</label>
+
+                    <select id="semester" required>
+                        <option value="">Select Semester</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Internal Marks (0–30) *</label>
+                    <input id="internal" type="number"
+                           min="0" max="30" step="1" required>
+                </div>
+
+                <div class="field">
+                    <label>External Marks (0–70) *</label>
+                    <input id="external" type="number"
+                           min="0" max="70" step="1" required>
+                </div>
+
+            </div>
+
+            <p class="help">
+                Internal marks: 0–30.
+                External marks: 0–70.
+            </p>
+
+            <p id="marks-preview" class="help"
+               style="font-size:15px">
+                Total preview: — / 100
+            </p>
+
+            <br>
+
+            <button class="btn" type="submit">
+                Save Marks
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h3>All Student Marks</h3>
+        <br>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No.</th>
+                        <th>Student Name</th>
+                        <th>Subject Code</th>
+                        <th>Subject</th>
+                        <th>Semester</th>
+                        <th>Internal</th>
+                        <th>External</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Result</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="marks-table"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<p class="help">
+    GitHub Pages static version. Data is stored only in this browser on this device. It is not connected to the Django database or shared with other users. Export/backup your browser data regularly.
+</p>
+
+</main>
+</div>
+
+<script>
+
+// ELEMENT SHORTCUT
+
+const $ = id => document.getElementById(id);
+
+// LOAD DATA
+
+function read(key) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+let students = read("kvsr_students");
+let marks = read("kvsr_marks");
+
+// SAVE DATA
+
+function save() {
+    try {
+        localStorage.setItem("kvsr_students", JSON.stringify(students));
+        localStorage.setItem("kvsr_marks", JSON.stringify(marks));
+        render();
+    } catch {
+        message("Unable to save data in this browser.", "error");
+    }
+}
+
+// MESSAGES
+
+function message(text, type = "success") {
+    const el = document.createElement("div");
+    el.className = "message " + type;
+    el.textContent = text;
+
+    $("message").replaceChildren(el);
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+// SAFE TABLE CELL
+
+function cell(row, value) {
+    const td = document.createElement("td");
+    td.textContent = value ?? "";
+    row.appendChild(td);
+    return td;
+}
+
+// NAVIGATION
+
+function showPage(page) {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.toggle("active", section.id === page);
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    });
+
+    const titles = {
+        dashboard: "College Dashboard",
+        students: "Student Registration",
+        marks: "Marks Management"
+    };
+
+    $("page-title").textContent = titles[page];
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+});
+
+// TABLE GENERATOR
+
+function fillTable(id, items, keys, emptyText, columnCount) {
+
+    const body = $(id);
+    body.replaceChildren();
+
+    if (items.length === 0) {
+
+        const tr = document.createElement("tr");
+        const td = cell(tr, emptyText);
+
+        td.colSpan = columnCount;
+        td.className = "empty";
+
+        body.appendChild(tr);
+        return;
+    }
+
+    items.forEach(item => {
+
+        const tr = document.createElement("tr");
+
+        keys.forEach(key => {
+            cell(tr, item[key]);
+        });
+
+        body.appendChild(tr);
+    });
+}
+
+// Grade and result thresholds match the original Django model.
+function getGrade(total) {
+    if (total >= 90) return "A+";
+    if (total >= 80) return "A";
+    if (total >= 70) return "B";
+    if (total >= 60) return "C";
+    if (total >= 50) return "D";
+    if (total >= 40) return "E";
+    return "F";
+}
+
+function getResult(mark) {
+    return Number(mark.internal) >= 12 && Number(mark.total) >= 40
+        ? "Pass" : "Fail";
+}
+
+// MAIN RENDER
+
+function render() {
+
+    // DASHBOARD COUNTS
+
+    $("total-students").textContent = students.length;
+    $("total-marks").textContent = marks.length;
+
+    // RECENT STUDENTS
+
+    fillTable(
+        "dashboard-students",
+        students.slice(-5).reverse(),
+        ["roll", "name", "department", "year", "email"],
+        "No student records found.",
+        5
+    );
+
+    // RECENT MARKS
+
+    fillTable(
+        "dashboard-marks",
+        marks.slice(-5).reverse().map(mark => ({
+            ...mark,
+            grade: getGrade(Number(mark.total)),
+            result: getResult(mark)
+        })),
+        ["roll", "student", "subject", "semester", "total", "grade", "result"],
+        "No marks recorded.",
+        7
+    );
+
+    // STUDENT SEARCH
+
+    const query = $("student-search").value.trim().toLowerCase();
+
+    const filtered = students.filter(student => {
+        return Object.values(student).some(value =>
+            String(value).toLowerCase().includes(query)
+        );
+    });
+
+    const body = $("student-table");
+    body.replaceChildren();
+
+    if (filtered.length === 0) {
+
+        const tr = document.createElement("tr");
+        const td = cell(tr, "No students found.");
+
+        td.colSpan = 7;
+        td.className = "empty";
+
+        body.appendChild(tr);
+    }
+
+    filtered.forEach(student => {
+
+        const tr = document.createElement("tr");
+
+        ["roll", "name", "department", "year", "email", "phone"]
+            .forEach(key => cell(tr, student[key]));
+
+        const td = document.createElement("td");
+        const button = document.createElement("button");
+
+        button.className = "action-btn";
+        button.textContent = "Delete";
+
+        button.onclick = () => {
+
+            if (confirm(
+                "Delete this student and their associated marks?"
+            )) {
+
+                students = students.filter(
+                    s => s.roll !== student.roll
+                );
+
+                marks = marks.filter(
+                    m => m.roll !== student.roll
+                );
+
+                save();
+                message("Student and associated marks deleted.");
+            }
+        };
+
+        td.appendChild(button);
+        tr.appendChild(td);
+        body.appendChild(tr);
+    });
+
+    // STUDENT DROPDOWN
+
+    const select = $("mark-student");
+    const oldValue = select.value;
+
+    select.replaceChildren(
+        new Option("Select Student", "")
+    );
+
+    students.forEach(student => {
+        select.add(
+            new Option(
+                student.roll + " - " + student.name,
+                student.roll
+            )
+        );
+    });
+
+    if (students.some(s => s.roll === oldValue)) {
+        select.value = oldValue;
+    }
+
+    // MARKS TABLE
+
+    const marksBody = $("marks-table");
+    marksBody.replaceChildren();
+
+    if (marks.length === 0) {
+
+        const tr = document.createElement("tr");
+        const td = cell(tr, "No marks found.");
+
+        td.colSpan = 11;
+        td.className = "empty";
+
+        marksBody.appendChild(tr);
+    }
+
+    marks.forEach((mark, index) => {
+
+        const tr = document.createElement("tr");
+
+        [
+            "roll",
+            "student",
+            "code",
+            "subject",
+            "semester",
+            "internal",
+            "external",
+            "total"
+        ].forEach(key => cell(tr, mark[key]));
+
+        cell(tr, getGrade(Number(mark.total)));
+        cell(tr, getResult(mark));
+
+        const td = document.createElement("td");
+        const button = document.createElement("button");
+
+        button.className = "action-btn";
+        button.textContent = "Delete";
+
+        button.onclick = () => {
+
+            if (confirm("Delete this marks record?")) {
+                marks.splice(index, 1);
+                save();
+                message("Marks record deleted.");
+            }
+        };
+
+        td.appendChild(button);
+        tr.appendChild(td);
+        marksBody.appendChild(tr);
+    });
+}
+
+// ADD STUDENT
+
+$("student-form").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const student = {
+        roll: $("roll").value.trim(),
+        name: $("name").value.trim(),
+        department: $("department").value,
+        year: $("year").value,
+        email: $("email").value.trim(),
+        phone: $("phone").value.trim()
+    };
+
+    if (!/^[0-9]{10}$/.test(student.phone)) {
+        message("Enter a valid 10-digit phone number.", "error");
+        return;
+    }
+
+    const duplicate = students.some(s =>
+        s.roll.toLowerCase() === student.roll.toLowerCase() ||
+        s.email.toLowerCase() === student.email.toLowerCase()
+    );
+
+    if (duplicate) {
+        message("Roll number or email already exists.", "error");
+        return;
+    }
+
+    students.push(student);
+
+    save();
+
+    event.target.reset();
+
+    message("Student registered successfully.");
+
+});
+
+// LIVE SEARCH
+
+$("student-search").addEventListener("input", render);
+
+// MARKS PREVIEW
+
+function preview() {
+
+    const a = $("internal").value;
+    const b = $("external").value;
+
+    const internal = Number(a);
+    const external = Number(b);
+
+    const valid =
+        a !== "" &&
+        b !== "" &&
+        Number.isInteger(internal) &&
+        Number.isInteger(external) &&
+        internal >= 0 &&
+        internal <= 30 &&
+        external >= 0 &&
+        external <= 70;
+
+    $("marks-preview").textContent = valid
+        ? "Total: " + (internal + external) + " / 100"
+        : "Enter valid internal and external marks.";
+}
+
+$("internal").addEventListener("input", preview);
+$("external").addEventListener("input", preview);
+
+// ADD MARKS
+
+$("marks-form").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const roll = $("mark-student").value;
+
+    const student = students.find(s => s.roll === roll);
+
+    const internal = Number($("internal").value);
+    const external = Number($("external").value);
+
+    if (!student) {
+        message("Please select a student.", "error");
+        return;
+    }
+
+    if (
+        !Number.isInteger(internal) ||
+        !Number.isInteger(external) ||
+        internal < 0 ||
+        internal > 30 ||
+        external < 0 ||
+        external > 70
+    ) {
+        message("Enter valid marks within the allowed limits.", "error");
+        return;
+    }
+
+    const code = $("subject-code").value.trim().toUpperCase();
+    const subject = $("subject-name").value.trim();
+    const semester = $("semester").value;
+
+    if (!code || !subject) {
+        message("Enter both subject code and subject name.", "error");
+        return;
+    }
+
+    const duplicateMark = marks.some(m =>
+        String(m.roll).toLowerCase() === roll.toLowerCase() &&
+        String(m.code).toLowerCase() === code.toLowerCase() &&
+        String(m.semester) === semester
+    );
+
+    if (duplicateMark) {
+        message("Marks already exist for this student, subject code and semester.", "error");
+        return;
+    }
+
+    const mark = {
+        roll: roll,
+        student: student.name,
+        code: code,
+        subject: subject,
+        semester: semester,
+        internal: internal,
+        external: external,
+        total: internal + external
+    };
+
+    marks.push(mark);
+
+    save();
+
+    event.target.reset();
+
+    preview();
+
+    message("Marks saved successfully.");
+
+});
+
+// INITIAL LOAD
+
+render();
+
+</script>
+
+</body>
+</html>
